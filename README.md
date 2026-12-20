@@ -16,6 +16,21 @@ R. Wang, Y. Yang, B. Makki, A. Shamim, "A Wideband Reconfigurable Intelligent Su
 
 Scaling to 20x20 is **not** implemented.
 
+## Design Overview
+
+![Schematic, root sheet](docs/images/schematic_root_sheet1.png)
+*Root schematic (sheet 1/6): 74HC595 driving 8 PMOS channels, each with a series resistor and LED. Sub-sheets repeat this block for the daisy-chained registers (SD0 -> SD1 -> SD2 ...).*
+
+![Schematic, sub-sheet](docs/images/schematic_group1_sheet2.png)
+*Sub-sheet (2/6): second and third 74HC595 stages, chained through the Q7' serial-out pin.*
+
+![PCB layout](docs/images/pcb_layout.png)
+*KiCad PCB editor view: 2-layer layout with one 74HC595 + 8 PMOS/LED channels per column.*
+
+![3D top view](docs/images/pcb_3d_top.png)
+![3D bottom view](docs/images/pcb_3d_bottom.png)
+*3D renders: top (PMOS, resistors, shift registers, 8-pin output headers) and bottom (LEDs, 5-pin input connector: CLOCK, LATCH, VCC, GND, DATA).*
+
 ## Hardware
 
 - 2-layer FR4, 271.55 x 110.05 mm, 1.69 mm thickness (from the Gerber job file)
@@ -42,7 +57,7 @@ Scaling to 20x20 is **not** implemented.
 ```
 hardware/gerbers/        Gerber, drill, job files
 firmware/ris_controller/ ESP32 Arduino sketch
-docs/                    Notes, photos, test results
+docs/images/             Schematic, layout and 3D render screenshots
 ```
 
 ## License
